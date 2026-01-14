@@ -7,7 +7,7 @@ export const menuItems = pgTable("menu_items", {
   name: text("name").notNull(),
   description: text("description").notNull(),
   price: integer("price").notNull(),
-  category: text("category").notNull(), // 'Rolls', 'Burgers', 'Beverages'
+  category: text("category").notNull(), // 'Veg Roll', 'Egg Roll', 'Burger', 'Cold Coffee & More'
   imageUrl: text("image_url").notNull(),
   isPopular: boolean("is_popular").default(false),
 });
