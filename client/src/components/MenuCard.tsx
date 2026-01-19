@@ -40,7 +40,7 @@ export function MenuCard({ item, index }: MenuCardProps) {
         <div className="flex justify-between items-start mb-2">
           <h3 className="text-2xl font-display text-foreground leading-tight">{item.name}</h3>
           <span className="font-bold text-xl text-primary bg-primary/10 px-2 py-1 rounded-lg border-2 border-transparent">
-            ${(item.price / 100).toFixed(2)}
+            ₹{(item.price / 100).toFixed(0)}
           </span>
         </div>
         

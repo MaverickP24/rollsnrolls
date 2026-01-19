@@ -1,13 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
 import { api, buildUrl } from "@shared/routes";
+import { mockMenuItems } from "@/lib/mockData";
 
 export function useMenu() {
   return useQuery({
     queryKey: [api.menu.list.path],
     queryFn: async () => {
-      const res = await fetch(api.menu.list.path);
-      if (!res.ok) throw new Error("Failed to fetch menu");
-      return api.menu.list.responses[200].parse(await res.json());
+      // Using mock data for disconnected frontend
+      return mockMenuItems;
     },
   });
 }
@@ -16,11 +16,9 @@ export function useMenuItem(id: number) {
   return useQuery({
     queryKey: [api.menu.get.path, id],
     queryFn: async () => {
-      const url = buildUrl(api.menu.get.path, { id });
-      const res = await fetch(url);
-      if (res.status === 404) return null;
-      if (!res.ok) throw new Error("Failed to fetch menu item");
-      return api.menu.get.responses[200].parse(await res.json());
+      // Using mock data for disconnected frontend
+      const item = mockMenuItems.find(item => item.id === id);
+      return item || null;
     },
     enabled: !!id,
   });
